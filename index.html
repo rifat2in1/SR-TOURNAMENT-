@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ＬＡＳＴ-ＷＡＲＮＩＮＧ | Free Fire Squad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.9.1/firebase-storage-compat.js"></script>
+
+    <style>
+        :root {
+            --glass-color: rgba(255, 255, 255, 0.15);
+            --border-color: rgba(255, 255, 255, 0.3);
+            --text-color: #fff;
+            --primary-color: #ff4500;
+            --secondary-color: #00bcd4;
+            --bg-color: #1a1a2e;
+            --font-main: 'Poppins', sans-serif;
+            --font-bn: 'Noto Sans Bengali', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+            color: var(--text-color);
+        }
+
+        body {
+            background: linear-gradient(135deg, #1f005c, #5b0060, #870160, #ac255e, #ca485c, #e16b5c, #f39060, #ffb568);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            min-height: 100vh;
+            padding-bottom: 80px;
+            font-family: var(--font-bn);
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fire {
+            0% { box-shadow: 0 0 5px #ff4500, 0 0 10px #ff4500; }
+            50% { box-shadow: 0 0 15px #ff6a33, 0 0 25px #ff4500; }
+            100% { box-shadow: 0 0 5px #ff4500, 0 0 10px #ff4500; }
+        }
+
+        @keyframes wave {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        .glass-container, .glass-card, .glass-button, .glass-input, .glass-select {
+            background: var(--glass-color);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card, .glass-button, .glass-input, .glass-select {
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            margin-bottom: 10px;
+        }
+
+        /* টাইটেল স্টাইল - FIXED কালার */
+        .title-container {
+            flex: 1;
+            max-width: 70%;
+        }
+
+        .title-button {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 12px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            cursor: default;
+            width: 100%;
+            max-width: 280px;
+            transition: all 0.3s ease;
+            display: block;
+            overflow: visible;
+            white-space: normal;
+            line-height: 1.2;
+        }
+
+        .title-main {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 15px #ffffff, 0 0 30px rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-family: var(--font-main);
+            text-transform: uppercase;
+            overflow: visible;
+            white-space: normal;
+            line-height: 1.2;
+        }
+
+        .title-sub {
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 1;
+            color: #ffffff;
+            font-family: var(--font-bn);
+            letter-spacing: 0.5px;
+            overflow: visible;
+            white-space: normal;
+            line-height: 1.2;
+            text-shadow: 0 0 10px #ffffff, 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-controls button {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            outline: none;
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .get-app-btn {
+            font-size: 20px;
+            color: var(--text-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: blink 1s infinite;
+            z-index: 1001;
+        }
+
+        .notification-badge.blink {
+            animation: pulse 1s infinite;
+            background: #ff4500;
+        }
+
+        .nav-controls button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* সার্চ স্টাইল - FIXED পজিশন */
+        .search-container {
+            position: absolute;
+            top: 75px;
+            right: 20px;
+            z-index: 999;
+            width: 85%;
+            max-width: 320px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .search-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .search-results {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 5px;
+            border-radius: 10px;
+        }
+
+        .glass-input {
+            width: 100%;
+            padding: 10px 15px;
+            font-size: 16px;
+            border: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            margin: 10% auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            text-align: center;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .status-badge.pending { background-color: #ff9800; color: #333; }
+        .status-badge.success, .status-badge.delivered { background-color: #4CAF50; }
+        .status-badge.rejected, .status-badge.cancelled { background-color: #f44336; }
+        .status-badge.delayed { background-color: #2196F3; }
+        .status-badge.problem { background-color: #9c27b0; }
+        .status-badge.processing { background-color: #ff9800; }
+        .status-badge.approved { background-color: #4CAF50; }
+
+        .banner-slider {
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .banner-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 20px;
+            background-size: cover;
+            background-position: center;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+            color: var(--text-color);
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        main {
+            padding: 0 20px;
+        }
+
+        .section-content {
+            padding: 20px 0;
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        .player-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .player-card {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            cursor: pointer;
+            height: 80px;
+        }
+
+        .player-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .player-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            font-family: var(--font-bn);
+        }
+
+        .player-info p {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-family: var(--font-bn);
+        }
+
+        .glass-input, .glass-select, .glass-textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            outline: none;
+            border-radius: 8px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .glass-select option {
+            background-color: #111;
+            color: var(--text-color);
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            font-family: var(--font-bn);
+        }
+
+        .submit-btn:hover {
+            background: #ff6a33;
+        }
+
+        .submit-btn:disabled {
+            background: #444;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .package-card {
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.05);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .package-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .copy-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding: 0 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 5px;
+            width: 25%;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            opacity: 1;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            margin-top: 3px;
+            font-family: var(--font-bn);
+        }
+
+        .topup-order-card, .registration-card {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .topup-order-card p, .registration-card p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .custom-code-btn {
+            background: #9c27b0;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .custom-code-btn:hover {
+            background: #7b1fa2;
+        }
+
+        .custom-code-modal .modal-content {
+            max-width: 400px;
+            z-index: 2001;
+        }
+
+        .tournament-receipt-modal .modal-content {
+            max-width: 500px;
+            z-index: 2001;
+        }
+
+        .credentials-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .credentials-box p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mt-10 { margin-top: 10px; }
+        .mb-10 { margin-bottom: 10px; }
+
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 10px;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            max-width: 300px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--primary-color);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .notification-toast.show {
+            display: flex;
+        }
+
+        .notification-toast.hide {
+            animation: slideOut 0.3s ease;
+        }
+
+        /* Get App Modal */
+        .download-instructions {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        .download-instructions ol {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        .download-instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .fire-effect-btn {
+            background: linear-gradient(45deg, #ff4500, #ff6a33, #ff4500);
+            background-size: 200% 200%;
+            animation: fire 1.5s infinite, wave 3s infinite;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .fire-effect-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #ff4500;
+        }
+
+        .auth-required-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            z-index: 10;
+        }
+
+        .auth-required-text {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .auth-required-text i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* About Me Section Styles */
+        .about-me-content {
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 500px;
+            text-align: center;
+            background: var(--glass-color);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 25px var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .guild-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .guild-info p {
+            margin: 10px 0;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rules-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 15px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .rules-btn:hover {
+            background: #ff6a33;
+            transform: scale(1.05);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+
+        .social-btn.call { background: #4CAF50; }
+        .social-btn.whatsapp { background: #25D366; }
+        .social-btn.telegram { background: #0088cc; }
+        .social-btn.facebook { background: #1877F2; }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 600px) {
+            .player-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .modal-content {
+                margin: 5% auto;
+            }
+            .title-main {
+                font-size: 22px;
+            }
+            .title-sub {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title-button {
+                padding: 10px 15px;
+            }
+            .title-main {
+                font-size: 16px;
+            }
+            .title-sub {
+                font-size: 11px;
+            }
+            .nav-controls button {
+                font-size: 18px;
+                width: 36px;
+                height: 36px;
+                padding: 6px;
+            }
+            .social-btn {
+                min-width: 160px;
+                padding: 8px 15px;
+            }
+            .search-container {
+                top: 70px;
+                right: 15px;
+                width: 88%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast glass-container">
+        <i class="fas fa-bell" style="color: var(--primary-color);"></i>
+        <span id="toast-message" style="font-family: var(--font-bn);"></span>
+    </div>
+
+    <!-- FIXED HEADER WITH GLASS BUTTON -->
+    <header class="glass-container">
+        <div class="title-container">
+            <div class="title-button">
+                <div class="title-main">ＬＡＳＴ-ＷＡＲＮＩＮＧ</div>
+                <div class="title-sub">PATIADANGI FREEFIRE SQUAD</div>
+            </div>
+        </div>
+        <div class="nav-controls">
+            <button class="get-app-btn" onclick="openGetAppModal()" title="Get App">
+                <i class="fas fa-download"></i>
+            </button>
+            <button onclick="toggleSearch()" title="সার্চ">
+                <i class="fas fa-search"></i>
+            </button>
+            <button onclick="openNotificationModal()" id="notification-btn" title="নোটিফিকেশন">
+                <i class="fas fa-bell"></i>
+                <span id="notification-badge" class="notification-badge" style="display: none;">0</span>
+            </button>
+            <button onclick="checkAuthAndOpenProfile()" id="profile-btn" title="প্রোফাইল">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- FIXED SEARCH CONTAINER -->
+    <div id="search-container" class="search-container glass-container">
+        <input type="text" id="search-input" class="glass-input" placeholder="নাম, UID, বা গেম নাম দিয়ে খুঁজুন..." oninput="handleSearch(this.value)">
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <!-- Get App Modal -->
+    <div id="get-app-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('get-app-modal')">&times;</span>
+            <h2 style="color: var(--primary-color);">📱 MediaFile থেকে অ্যাপ ডাউনলোড করুন</h2>
+            
+            <div class="download-instructions">
+                <h3 style="margin-bottom: 15px; color: var(--secondary-color);">ডাউনলোড করার নিয়মাবলী:</h3>
+                <ol>
+                    <li>নিচের "ডাউনলোড করুন" বাটনে ক্লিক করুন</li>
+                    <li>MediaFile ওয়েবসাইটে রিডাইরেক্ট হবে</li>
+                    <li>"Download" বা "ডাউনলোড" বাটনে ক্লিক করুন</li>
+                    <li>কিছুক্ষণ অপেক্ষা করুন (কিছু বিজ্ঞাপন দেখাতে পারে)</li>
+                    <li>"Download Now" বা "Start Download" বাটনে ক্লিক করুন</li>
+                    <li>APK ফাইলটি আপনার ডিভাইসে ডাউনলোড হবে</li>
+                    <li>ডাউনলোড শেষ হলে ফাইলটি খুলুন</li>
+                    <li>"Install" বা "ইন্সটল" অপশন সিলেক্ট করুন</li>
+                    <li>ইন্সটলেশন সম্পূর্ণ হলে অ্যাপটি ওপেন করুন</li>
+                </ol>
+                
+                <p style="color: yellow; margin-top: 15px; font-size: 14px;">
+                    ⚠️ <strong>সতর্কতা:</strong> ডাউনলোডের সময় কিছু বিজ্ঞাপন দেখাতে পারে। শুধুমাত্র উপরের ধাপগুলো অনুসরণ করুন।
+                </p>
+            </div>
+            
+            <a href="https://www.mediafire.com/file/5j93zhbpwkqjnbt/SR_TOURNAMENT.apk/file" 
+               target="_blank" class="fire-effect-btn">
+               <i class="fas fa-download"></i> ডাউনলোড করুন
+            </a>
+            
+            <button class="submit-btn mt-20" onclick="closeModal('get-app-modal')" style="background: var(--secondary-color);">
+                <i class="fas fa-times"></i> বন্ধ করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('auth-modal')">&times;</span>
+            
+            <div id="login-view">
+                <h2 class="text-center" style="color: var(--primary-color);">সাইন ইন করুন</h2>
+                <form id="login-form" class="mt-20" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">ইমেইল</label>
+                        <input type="email" id="login-email" class="glass-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">পাসওয়ার্ড</label>
+                        <input type="password" id="login-password" class="glass-input" required>
+                    </div>
+                    <button type="submit" class="submit-btn mt-10">লগইন</button>
+                    <button type="button" class="submit-btn" style="background: transparent; border: 1px solid var(--primary-color);" onclick="showRegisterView()">
+                        নতুন ইউজার? রেজিস্ট্রেশন করুন
+                    </button>
+                </form>
+            </div>
+
+            <div id="register-view" style="display:none;">
+                <h2 class="text-center" style="color: var(--secondary-color);">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+                <form id="register-form" class="mt-20" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-fullname">পুরো নাম</label>
+                        <input type="text" id="reg-fullname" class="glass-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">ইমেইল</label>
+                        <input type="email" id="reg-email" class="glass-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">পাসওয়ার্ড (কমপক্ষে 6 অক্ষর)</label>
+                        <input type="password" id="reg-password" class="glass-input" required>
+                    </div>
+                    <button type="submit" class="submit-btn mt-10" style="background: var(--secondary-color);">রেজিস্টার</button>
+                    <button type="button" class="submit-btn" style="background: transparent; border: 1px solid var(--primary-color);" onclick="showLoginView()">
+                        সাইন ইন এ ফিরে যান
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal (User Profile Only) -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('profile-modal')">&times;</span>
+            <h2 class="text-center">ইউজার প্রোফাইল</h2>
+            <div class="mt-20">
+                <p><strong>নাম:</strong> <span id="profile-name">Loading...</span></p>
+                <p><strong>ইমেইল:</strong> <span id="profile-email">Loading...</span></p>
+                <p><strong>ইউজার আইডি:</strong> <span id="profile-uid">Loading...</span></p>
+                <p><strong>রোল:</strong> <span id="profile-role">Loading...</span></p>
+                <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 15px 0;">
+                <button class="submit-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> লগআউট
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guild Rules Modal -->
+    <div id="guild-rules-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('guild-rules-modal')">&times;</span>
+            <h2 style="color: var(--primary-color);">🏆 গিল্ড রুলস</h2>
+            
+            <div class="mt-20" style="text-align: left;">
+                <div class="glass-card" style="padding: 20px;">
+                    <ol style="padding-left: 20px; font-family: var(--font-bn);">
+                        <li style="margin-bottom: 10px;">
+                            <strong>CS-RANK/BR-RANK:</strong> সর্বনিম্ন হিরোইকে থাকতে হবে।
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <strong>একটিভিটি:</strong> প্রতিদিন একটিভ থাকতে হবে অন্যথায় দুইদিনের বেশি আনএকটিভ থাকলে গিল্ড থেকে কিক দেওয়া হবে।
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <strong>ম্যাচ খেলা:</strong> প্রতিদিন সর্বনিম্ন ৫ টা ম্যাচ গিল্ডের মেম্বারদের সাথে খেলতে হবে।
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <strong>আচরণ:</strong> গিল্ডের সকল মেম্বার/লিডারের সাথে ভালো ব্যবহার করতে হবে।
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <strong>গিল্ড ওয়ার:</strong> প্রতি সপ্তাহে একদিন গিল্ড মেম্বারদের সাথে গিল্ড ওয়ার (guild war) খেলা বাধ্যতামূলক।
+                        </li>
+                    </ol>
+                    
+                    <p style="color: yellow; margin-top: 20px; padding: 10px; background: rgba(255, 69, 0, 0.1); border-radius: 8px;">
+                        <i class="fas fa-exclamation-triangle"></i> রুলস ভঙ্গ করলে সরাসরি গিল্ড থেকে বের করে দেওয়া হবে।
+                    </p>
+                </div>
+            </div>
+            
+            <button class="submit-btn mt-20" onclick="closeModal('guild-rules-modal')">
+                <i class="fas fa-check"></i> বুঝেছি
+            </button>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notifications-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('notifications-modal')">&times;</span>
+            <h2 class="text-center">🔔 নোটিফিকেশন</h2>
+            <div id="notifications-list" class="mt-20"></div>
+        </div>
+    </div>
+
+    <!-- Player Detail Modal (Original) -->
+    <div id="player-detail-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('player-detail-modal')">&times;</span>
+            <div id="player-details"></div>
+        </div>
+    </div>
+
+    <!-- Tournament Registration Receipt Modal (Front) -->
+    <div id="tournament-registration-modal" class="modal tournament-receipt-modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('tournament-registration-modal')">&times;</span>
+            <h2 class="text-center" style="color: var(--primary-color);">আমার রেজিস্ট্রেশন রশিদ</h2>
+            <div id="registration-receipt-details" class="mt-20"></div>
+            <button class="submit-btn mt-20" onclick="closeModal('tournament-registration-modal')">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <!-- Custom Code Modal (Front) -->
+    <div id="custom-code-modal" class="modal custom-code-modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('custom-code-modal')">&times;</span>
+            <h2 class="text-center" style="color: var(--primary-color);">🎮 টুর্নামেন্ট Room ক্রেডেনশিয়াল</h2>
+            <div id="custom-code-details" class="mt-20">
+                <div class="credentials-box">
+                    <p><strong>Room UID:</strong> <span id="room-uid">লোড হচ্ছে...</span></p>
+                    <p><strong>পাসওয়ার্ড:</strong> <span id="room-password">লোড হচ্ছে...</span></p>
+                    <button class="copy-btn" onclick="copyCredentials()">
+                        <i class="fas fa-copy"></i> কপি করুন
+                    </button>
+                </div>
+                <p style="font-size: 12px; color: yellow; margin-top: 10px;">
+                    ⚠️ এই তথ্য শুধুমাত্র অংশগ্রহণকারীদের জন্য। অন্য কারো সাথে শেয়ার করবেন না।
+                </p>
+            </div>
+            <button class="submit-btn mt-20" onclick="closeModal('custom-code-modal')">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <!-- Tournament Modal -->
+    <div id="tournament-modal" class="modal">
+        <div class="modal-content glass-container" style="max-width: 500px;">
+            <span class="close-button" onclick="closeModal('tournament-modal')">&times;</span>
+            <h2 id="tournament-title" class="text-center" style="color: var(--primary-color);"></h2>
+            
+            <div id="tournament-details-view" class="mt-20">
+                <img id="t-modal-banner" src="" class="game-profile-img" alt="Tournament Banner" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;">
+                
+                <div class="glass-card" style="padding: 15px; margin-top: 15px; text-align: left;">
+                    <p><strong>মোড:</strong> <span id="t-detail-mode"></span></p>
+                    <p><strong>টাইপ:</strong> <span id="t-detail-type"></span></p>
+                    <p><strong>প্রাইজ:</strong> <span id="t-detail-prize"></span></p>
+                    <p><strong>এন্ট্রি প্রাইস:</strong> <span id="t-detail-price"></span></p>
+                    <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 8px 0;">
+                    <p><strong>তারিখ ও সময়:</strong> <span id="t-detail-datetime"></span></p>
+                    <p style="color: yellow;"><strong>আবেদনের শেষ তারিখ:</strong> <span id="t-detail-deadline"></span></p>
+                </div>
+                
+                <div id="tournament-action-buttons" style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                    <button class="submit-btn" style="flex: 1; min-width: 120px; background: var(--secondary-color);" onclick="showRules()">
+                        <i class="fas fa-scroll"></i> রুলস
+                    </button>
+                    <button id="reg-button" class="submit-btn" style="flex: 1; min-width: 120px;" onclick="checkAuthForTournamentRegistration()">
+                        <i class="fas fa-user-plus"></i> অংশগ্রহণ
+                    </button>
+                    <button id="receipt-button" class="submit-btn" style="flex: 1; min-width: 120px; background: #4CAF50; display: none;" onclick="checkAuthForRegistrationReceipt()">
+                        <i class="fas fa-receipt"></i> আমার রশিদ
+                    </button>
+                    <button id="custom-code-button" class="custom-code-btn" style="flex: 1; min-width: 120px; display: none;" onclick="checkAuthForCustomCode()">
+                        <i class="fas fa-key"></i> কাস্টম কোড
+                    </button>
+                </div>
+                <p id="deadline-warning" class="mt-10" style="color: red; font-size: 14px; text-align: center; display: none;">
+                    ⚠️ আবেদনের সময়সীমা শেষ।
+                </p>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registration-form" class="mt-20" style="display:none;" onsubmit="submitTournamentRegistration(event)">
+                <h3 style="margin-bottom: 10px; font-family: var(--font-bn);">রেজিস্ট্রেশন ফর্ম</h3>
+                <p id="reg-form-mode-type" style="font-size: 14px; margin-bottom: 10px; color: yellow;">
+                    মোড: <span id="reg-mode"></span>, টাইপ: <span id="reg-type"></span>
+                </p>
+
+                <div class="form-group">
+                    <label for="team-name">টিম নাম</label>
+                    <input type="text" id="team-name" class="glass-input" required>
+                </div>
+                
+                <div id="dynamic-player-fields"></div>
+
+                <h4 style="margin-top: 15px; font-family: var(--font-bn);">যোগাযোগ (ক্যাপ্টেন)</h4>
+                <div class="form-group">
+                    <label for="contact-number">আপনার ফোন নাম্বার (যোগাযোগের জন্য)</label>
+                    <input type="tel" id="contact-number" class="glass-input" required>
+                </div>
+                
+                <h4 style="margin-top: 15px; font-family: var(--font-bn);">পেমেন্ট</h4>
+                <div class="form-group">
+                    <label>এন্ট্রি প্রাইস</label>
+                    <input type="text" id="tournament-price" class="glass-input" readonly>
+                </div>
+                
+                <div class="form-group glass-card" style="padding: 10px; text-align: center;">
+                    <p style="color: lightgreen;">**পেমেন্ট করতে হবে এই নাম্বারে:**</p>
+                    <strong id="t-payment-number" style="font-size: 1.2em;">01773233203</strong>
+                    <button type="button" class="copy-btn" onclick="copyPaymentNumber('t-payment-number')">
+                        <i class="fas fa-copy"></i> কপি
+                    </button>
+                    <button type="button" class="submit-btn" style="width: auto; padding: 5px 10px; margin-top: 10px; background: var(--secondary-color);" onclick="openPaymentRulesModal()">
+                        <i class="fas fa-file-invoice-dollar"></i> সেন্ড মানি নিয়ম
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sender-number">যে নাম্বার থেকে টাকা পাঠিয়েছেন</label>
+                    <input type="tel" id="sender-number" class="glass-input" required placeholder="উদাহরণ: 017xxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-method">পেমেন্ট মাধ্যম</label>
+                    <select id="payment-method" class="glass-select" required>
+                        <option value="">নির্বাচন করুন</option>
+                        <option value="bKash">বিকাশ</option>
+                        <option value="Nagad">নগদ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trx-id">ট্রানজেকশন আইডি (TrxID)</label>
+                    <input type="text" id="trx-id" class="glass-input" required>
+                </div>
+                <input type="hidden" id="t-doc-id-for-reg">
+
+                <button type="submit" class="submit-btn">পেমেন্ট ও অংশগ্রহণ নিশ্চিত করুন</button>
+            </form>
+            
+            <!-- Rules View -->
+            <div id="rules-view" class="mt-20" style="display:none; text-align: left;">
+                <h3 style="margin-bottom: 10px; font-family: var(--font-bn);">খেলাধুলার নিয়মাবলী:</h3>
+                <div id="t-rules-content" class="glass-card" style="padding: 15px; font-size: 14px; white-space: pre-wrap;"></div>
+                <button class="submit-btn" style="margin-top: 15px;" onclick="showDetailsView()">
+                    <i class="fas fa-arrow-left"></i> ফিরে যান
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Rules Modal -->
+    <div id="payment-rules-modal" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-button" onclick="closeModal('payment-rules-modal')">&times;</span>
+            <h2 style="color: var(--primary-color);">৳ সেন্ড মানি করার নিয়মাবলী</h2>
+            <div class="mt-20" style="text-align: left;">
+                <p style="margin-bottom: 10px;">আপনার এন্ট্রি ফি পরিশোধ করার জন্য নিচের ধাপগুলি অনুসরণ করুন:</p>
+                <ol style="padding-left: 20px;">
+                    <li>আপনার বিকাশ/নগদ অ্যাপে প্রবেশ করুন।</li>
+                    <li>**সেন্ড মানি (Send Money)** অপশন নির্বাচন করুন।</li>
+                    <li>প্রদত্ত পেমেন্ট নাম্বারটি লিখুন: **01773233203**</li>
+                    <li>এন্ট্রি ফি-এর সঠিক পরিমাণ লিখুন।</li>
+                    <li>আপনার পিন দিয়ে লেনদেনটি সম্পন্ন করুন।</li>
+                    <li>পেমেন্টের পরে পাওয়া **ট্রানজেকশন আইডি (TrxID)** টি কপি করুন।</li>
+                    <li>রেজিস্ট্রেশন ফর্মে ট্রানজেকশন আইডি এবং আপনার পেমেন্ট নাম্বার ইনপুট করুন।</li>
+                </ol>
+                <p class="mt-10" style="color: yellow;">⚠️ **সতর্কতা:** ভুল ট্রানজেকশন আইডি দিলে রেজিস্ট্রেশন বাতিল হবে।</p>
+            </div>
+            <button class="submit-btn" style="margin-top: 15px;" onclick="closeModal('payment-rules-modal')">বুঝেছি</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section-content active">
+            <div class="banner-slider glass-container" id="home-banner-slider">
+                <p class="text-center" style="padding-top: 55px; font-family: var(--font-bn);">ব্যানার লোড হচ্ছে...</p>
+            </div>
+
+            <h2 class="mt-20" style="font-family: var(--font-bn);">স্কোয়াডের সদস্যবৃন্দ</h2>
+            <div class="player-grid mt-20" id="player-list"></div>
+        </section>
+
+        <!-- Tournament Section -->
+        <section id="tournament" class="section-content">
+            <h2 style="font-family: var(--font-bn);">🏆 টুর্নামেন্ট</h2>
+            <div id="tournament-list" class="player-grid mt-20">
+                <p class="text-center" style="grid-column: 1 / -1;">টুর্নামেন্ট লোড হচ্ছে...</p>
+            </div>
+        </section>
+
+        <!-- Topup Section -->
+        <section id="topup" class="section-content">
+            <h2 style="font-family: var(--font-bn);">টপ-আপ করুন</h2>
+            
+            <div class="banner-slider glass-container" id="topup-banner-slider">
+                <p class="text-center" style="padding-top: 55px; font-family: var(--font-bn);">ব্যানার লোড হচ্ছে...</p>
+            </div>
+            
+            <form id="topup-form" class="mt-20" onsubmit="checkAuthAndSubmitTopup(event)">
+                <!-- Authentication Check Overlay -->
+                <div id="topup-auth-overlay" class="auth-required-overlay" style="display: none; border-radius: 15px;">
+                    <div class="auth-required-text">
+                        <i class="fas fa-lock"></i>
+                        <h3 style="color: var(--primary-color);">লগইন প্রয়োজন</h3>
+                        <p>টপ-আপ অর্ডার করতে আপনাকে লগইন করতে হবে।</p>
+                        <button class="submit-btn mt-10" onclick="openAuthModal()" style="width: auto;">
+                            লগইন করুন
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topup-id-name">আইডি নাম</label>
+                    <input type="text" id="topup-id-name" class="glass-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="topup-uid">গেম UID</label>
+                    <input type="text" id="topup-uid" class="glass-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="topup-phone">আপনার ফোন নাম্বার (যোগাযোগের জন্য)</label>
+                    <input type="tel" id="topup-phone" class="glass-input" required>
+                </div>
+
+                <h4 style="margin-top: 20px; font-family: var(--font-bn);">প্যাকেজ নির্বাচন করুন</h4>
+                
+                <div class="form-group">
+                    <label for="package-category">প্যাকেজের ধরণ নির্বাচন করুন</label>
+                    <select id="package-category" class="glass-select" onchange="showPackagesByCategory(this.value)" required>
+                        <option value="">-- ধরণ নির্বাচন করুন --</option>
+                        <option value="original">১। অরজিনাল প্যাকেজ</option>
+                        <option value="combo">২। কম্বো অফার প্যাকেজ</option>
+                        <option value="special">৩। উইক্লি আর মান্থলি</option>
+                    </select>
+                </div>
+
+                <div id="package-options-display" class="package-grid">
+                    <p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">উপরে ধরণ নির্বাচন করুন</p>
+                </div>
+                
+                <input type="hidden" id="selected-package-name" required>
+                <input type="hidden" id="selected-package-price" required>
+
+                <h4 style="margin-top: 20px; font-family: var(--font-bn);">পেমেন্ট</h4>
+                <div class="form-group">
+                    <label for="topup-price">প্যাকেজ প্রাইস</label>
+                    <input type="text" id="topup-price" class="glass-input" readonly value="৳ 0 BDT">
+                </div>
+                
+                <div class="form-group glass-card" style="padding: 10px; text-align: center;">
+                    <p style="color: lightgreen;">**পেমেন্ট করতে হবে এই নাম্বারে:**</p>
+                    <strong id="topup-payment-number" style="font-size: 1.2em;">01773233203</strong>
+                    <button type="button" class="copy-btn" onclick="copyPaymentNumber('topup-payment-number')">
+                        <i class="fas fa-copy"></i> কপি
+                    </button>
+                    <button type="button" class="submit-btn" style="width: auto; padding: 5px 10px; margin-top: 10px; background: var(--secondary-color);" onclick="openPaymentRulesModal()">
+                        <i class="fas fa-file-invoice-dollar"></i> সেন্ড মানি নিয়ম
+                    </button>
+                </div>
+                 
+                <div class="form-group">
+                    <label for="topup-sender-number">যে নাম্বার থেকে টাকা পাঠিয়েছেন</label>
+                    <input type="tel" id="topup-sender-number" class="glass-input" required placeholder="উদাহরণ: 017xxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="topup-payment-method">পেমেন্ট মাধ্যম</label>
+                    <select id="topup-payment-method" class="glass-select" required>
+                        <option value="">নির্বাচন করুন</option>
+                        <option value="bKash">বিকাশ</option>
+                        <option value="Nagad">নগদ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="topup-trx-id">ট্রানজেকশন আইডি</label>
+                    <input type="text" id="topup-trx-id" class="glass-input" required>
+                </div>
+
+                <button type="submit" class="submit-btn">অর্ডার ও পেমেন্ট করুন</button>
+            </form>
+            
+            <h3 class="mt-20" style="font-family: var(--font-bn);">📄 আমার টপ-আপ অর্ডারগুলি</h3>
+            <div id="my-topup-orders" class="mt-10">
+                <p class="text-center" style="font-family: var(--font-bn);">অর্ডার দেখতে লগইন করুন</p>
+            </div>
+        </section>
+
+        <!-- About Me Section (With Profile and Guild Details) -->
+        <section id="about-me" class="section-content">
+            <div class="about-me-content">
+                <img src="https://i.postimg.cc/sgtFRDHr/4720.jpg" alt="Profile Picture" class="profile-pic">
+                <h2>MD SHAHRIAR RIFAT</h2>
+                <p style="font-style: italic; margin: 10px 0; color: var(--secondary-color); max-width: 400px; margin: 10px auto;">
+                    "A dedicated Free Fire enthusiast and the founder of the PATIADANGI FREEFIRE SQUAD, striving to build a competitive and supportive gaming community."
+                </p>
+                
+                <h3 class="mt-20" style="color: var(--primary-color);">
+                    <i class="fas fa-users"></i> JOIN MY FREEFIRE GUILD
+                </h3>
+                
+                <div class="guild-info">
+                    <p>
+                        <strong>GUILD NAME:</strong> 
+                        <span>LAST-WARNING 
+                            <button class="copy-btn" onclick="copyToClipboard('LAST-WARNING')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </span>
+                    </p>
+                    <p>
+                        <strong>GUILD UID:</strong> 
+                        <span>3025385301
+                            <button class="copy-btn" onclick="copyToClipboard('3025385301')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </span>
+                    </p>
+                    <p><strong>GUILD LEVEL:</strong> <span>5 UP TO 7</span></p>
+                    <p><strong>GUILD SLOT:</strong> <span>55</span></p>
+                    <p><strong>PLAYER ID LV:</strong> <span>MINIMUM 50+ LV</span></p>
+                </div>
+                
+                <button class="rules-btn" onclick="openGuildRulesModal()">
+                    <i class="fas fa-scroll"></i> গিল্ড রুলস
+                </button>
+                
+                <div style="margin-top: 25px;">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 15px;">যোগাযোগ করুন</h3>
+                    <div class="social-buttons">
+                        <a href="tel:01773233203" class="social-btn call">
+                            <i class="fas fa-phone-alt"></i> কল: 01773233203
+                        </a>
+                        <a href="https://wa.me/8801314675080" target="_blank" class="social-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপ
+                        </a>
+                        <a href="https://t.me/chodlingpong" target="_blank" class="social-btn telegram">
+                            <i class="fab fa-telegram"></i> টেলিগ্রাম
+                        </a>
+                        <a href="https://t.me/chodlingpong" target="_blank" class="social-btn facebook">
+                            <i class="fab fa-telegram"></i> টেলিগ্রাম (ফেসবুক না থাকায়)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bottom-nav glass-container">
+        <div class="nav-item active" onclick="showSection('home')">
+            <i class="fas fa-home"></i>
+            <span>হোম</span>
+        </div>
+        <div class="nav-item" onclick="showSection('tournament')">
+            <i class="fas fa-trophy"></i>
+            <span>টুর্নামেন্ট</span>
+        </div>
+        <div class="nav-item" onclick="showSection('topup')">
+            <i class="fas fa-gem"></i>
+            <span>টপ-আপ</span>
+        </div>
+        <div class="nav-item" onclick="showSection('about-me')">
+            <i class="fas fa-info-circle"></i>
+            <span>আমার সম্পর্কে</span>
+        </div>
+    </footer>
+
+    <script>
+        // ==============================
+        // CONFIGURATION - ইউজার অ্যাপ
+        // ==============================
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDovCX6dBjBzQAm3P7_rvEbtqb9JdSu6HM",
+            authDomain: "sr-movie.firebaseapp.com",
+            projectId: "sr-movie",
+            storageBucket: "sr-movie.firebasestorage.app",
+            messagingSenderId: "784728658739",
+            appId: "1:784728658739:web:b368f18ab378a7c542a446"
+        };
+
+        // Firebase App Name - ইউজার অ্যাপ
+        const FIREBASE_APP_NAME = 'USER_APP';
+
+        // App Type - অ্যাপের ধরন
+        const APP_TYPE = 'USER';
+
+        // ==============================
+        // FIREBASE INITIALIZATION
+        // ==============================
+        let firebaseApp;
+        let auth;
+        let db;
+
+        try {
+            // Check if Firebase app already exists
+            const existingApp = firebase.apps.find(app => app.name === FIREBASE_APP_NAME);
+            
+            if (existingApp) {
+                firebaseApp = existingApp;
+            } else {
+                firebaseApp = firebase.initializeApp(FIREBASE_CONFIG, FIREBASE_APP_NAME);
+            }
+            
+            auth = firebaseApp.auth();
+            db = firebaseApp.firestore();
+            
+            console.log(`🔥 Firebase initialized for ${APP_TYPE} app`);
+        } catch (error) {
+            console.error("Firebase initialization error:", error);
+        }
+
+        // ==============================
+        // AUTHENTICATION PERSISTENCE
+        // ==============================
+        if (auth) {
+            auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+                .then(() => {
+                    console.log("Auth persistence set to LOCAL");
+                })
+                .catch((error) => {
+                    console.error("Auth persistence error:", error);
+                });
+        }
+
+        // ==============================
+        // GLOBAL VARIABLES
+        // ==============================
+        let allPackages = [];
+        let tournamentDataCache = {};
+        let userTournamentRegistrations = [];
+        let currentUser = null;
+        let userRole = null;
+        let notificationCount = 0;
+        let realtimeListeners = [];
+        let unreadNotifications = [];
+        let isNotificationBadgeBlinking = false;
+        let notificationTimeout = null;
+        let searchActive = false;
+        
+        // Firestore Collection Names
+        const COLLECTIONS = {
+            USERS: 'users',
+            PLAYERS: 'players',
+            TOURNAMENTS: 'tournaments',
+            TOURNAMENT_REGISTRATIONS: 'tournament_registrations',
+            TOPUP_ORDERS: 'topup_orders',
+            PACKAGES: 'packages',
+            TOPUP_BANNERS: 'topup_banners',
+            SETTINGS: 'settings',
+            ADMINS: 'admins',
+            NOTIFICATIONS: 'notifications'
+        };
+
+        // ==============================
+        // ROLE MANAGEMENT FUNCTIONS
+        // ==============================
+        async function checkUserRole(userId) {
+            try {
+                const adminDoc = await db.collection(COLLECTIONS.ADMINS).doc(userId).get();
+                if (adminDoc.exists) {
+                    return 'admin';
+                }
+                
+                const userDoc = await db.collection(COLLECTIONS.USERS).doc(userId).get();
+                if (userDoc.exists) {
+                    const userData = userDoc.data();
+                    return userData.role || 'user';
+                }
+                
+                return 'user';
+            } catch (error) {
+                console.error("Error checking user role:", error);
+                return 'user';
+            }
+        }
+
+        async function validateUserAccess(user) {
+            const role = await checkUserRole(user.uid);
+            
+            if (APP_TYPE === 'USER' && role === 'admin') {
+                console.log("Admin tried to access USER app, logging out...");
+                await auth.signOut();
+                alert("এডমিন অ্যাকাউন্ট ইউজার অ্যাপে ব্যবহার করা যাবে না। দয়া করে এডমিন অ্যাপ ব্যবহার করুন।");
+                return false;
+            }
+            
+            if (APP_TYPE === 'ADMIN' && role !== 'admin') {
+                console.log("Non-admin tried to access ADMIN app, logging out...");
+                await auth.signOut();
+                alert("ইউজার অ্যাকাউন্ট এডমিন অ্যাপে ব্যবহার করা যাবে না।");
+                return false;
+            }
+            
+            return true;
+        }
+
+        // ==============================
+        // UTILITY FUNCTIONS
+        // ==============================
+        function formatDateTime(dateStr, timeStr) {
+            if (!dateStr || !timeStr) return "N/A";
+            try {
+                const [year, month, day] = dateStr.split('-');
+                const formattedDate = `${day}/${month}/${year.slice(2)}`;
+                let [hour, minute] = timeStr.split(':');
+                hour = parseInt(hour);
+                const ampm = hour >= 12 ? 'pm' : 'am';
+                hour = hour % 12;
+                hour = hour ? hour : 12;
+                return `${formattedDate} @ ${hour}:${minute}${ampm}`;
+            } catch (e) {
+                return "Invalid Format";
+            }
+        }
+
+        function isDeadlinePassed(deadlineDateStr) {
+            if (!deadlineDateStr) return false;
+            try {
+                const deadlineDate = new Date(deadlineDateStr);
+                deadlineDate.setHours(23, 59, 59, 999);
+                const today = new Date();
+                return today.getTime() > deadlineDate.getTime();
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function copyPaymentNumber(elementId) {
+            const numberEl = document.getElementById(elementId);
+            const number = numberEl.textContent;
+            navigator.clipboard.writeText(number).then(() => {
+                alert("পেমেন্ট নাম্বার কপি করা হয়েছে: " + number);
+            });
+        }
+
+        function copyCredentials() {
+            const uid = document.getElementById('room-uid').textContent;
+            const password = document.getElementById('room-password').textContent;
+            const text = `Room UID: ${uid}\nPassword: ${password}`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("ক্রেডেনশিয়াল কপি করা হয়েছে!");
+            });
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("কপি করা হয়েছে: " + text);
+            });
+        }
+
+        function getStatusInBengali(status) {
+            const statusMap = {
+                'Pending': 'পেন্ডিং',
+                'Processing': 'প্রসেসিং',
+                'Approved': 'অনুমোদিত',
+                'Delivered': 'ডেলিভারি সম্পূর্ণ',
+                'Cancelled': 'বাতিল',
+                'Delayed': 'ডেলেইড',
+                'Problem': 'সমস্যা',
+                'Payment Pending': 'পেমেন্ট পেন্ডিং',
+                'Successfully Approved': 'অনুমোদিত',
+                'Rejected': 'প্রত্যাখ্যাত',
+                'Delivery Success': 'ডেলিভারি সফল'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getStatusClass(status) {
+            const classMap = {
+                'Pending': 'pending',
+                'Processing': 'processing',
+                'Approved': 'approved',
+                'Delivered': 'delivered',
+                'Cancelled': 'cancelled',
+                'Delayed': 'delayed',
+                'Problem': 'problem',
+                'Payment Pending': 'pending'
+            };
+            return classMap[status] || 'pending';
+        }
+
+        // ==============================
+        // UI FUNCTIONS - FIXED
+        // ==============================
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.onclick && item.onclick.toString().includes(sectionId)) {
+                    item.classList.add('active');
+                }
+            });
+
+            closeAllModals();
+            toggleSearch(false);
+            
+            if (sectionId === 'topup') {
+                const overlay = document.getElementById('topup-auth-overlay');
+                if (!currentUser) {
+                    overlay.style.display = 'flex';
+                } else {
+                    overlay.style.display = 'none';
+                }
+                if (currentUser) {
+                    fetchTopupOrders();
+                }
+            }
+            if (sectionId === 'tournament') {
+                if (currentUser) {
+                    fetchTournamentRegistrations();
+                }
+            }
+        }
+
+        function toggleSearch(forceClose) {
+            const searchContainer = document.getElementById('search-container');
+            const searchInput = document.getElementById('search-input');
+            
+            if (forceClose === false) {
+                searchContainer.classList.remove('active');
+                searchActive = false;
+                searchInput.value = '';
+                document.getElementById('search-results').innerHTML = '';
+                return;
+            }
+            
+            searchActive = !searchActive;
+            
+            if (searchActive) {
+                searchContainer.classList.add('active');
+                setTimeout(() => {
+                    searchInput.focus();
+                }, 50);
+            } else {
+                searchContainer.classList.remove('active');
+                searchInput.value = '';
+                document.getElementById('search-results').innerHTML = '';
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        function showLoginView() {
+            document.getElementById('login-view').style.display = 'block';
+            document.getElementById('register-view').style.display = 'none';
+            document.getElementById('login-form').reset();
+        }
+
+        function showRegisterView() {
+            document.getElementById('login-view').style.display = 'none';
+            document.getElementById('register-view').style.display = 'block';
+            document.getElementById('register-form').reset();
+        }
+
+        function openAuthModal() {
+            document.getElementById('auth-modal').style.display = 'flex';
+            showLoginView();
+        }
+
+        function checkAuthAndOpenProfile() {
+            if (currentUser) {
+                openProfileModal();
+            } else {
+                openAuthModal();
+            }
+        }
+
+        function openProfileModal() {
+            const profileModal = document.getElementById('profile-modal');
+            profileModal.style.display = 'flex';
+
+            if (currentUser) {
+                document.getElementById('profile-name').textContent = currentUser.displayName || currentUser.email.split('@')[0];
+                document.getElementById('profile-email').textContent = currentUser.email;
+                document.getElementById('profile-uid').textContent = currentUser.uid.substring(0, 8) + '...';
+                document.getElementById('profile-role').textContent = userRole === 'admin' ? 'এডমিন' : 'ইউজার';
+            }
+        }
+
+        function openNotificationModal() {
+            if (!currentUser) {
+                openAuthModal();
+                return;
+            }
+            document.getElementById('notifications-modal').style.display = 'flex';
+            markNotificationsAsRead();
+            loadNotifications();
+        }
+
+        function openGetAppModal() {
+            document.getElementById('get-app-modal').style.display = 'flex';
+        }
+
+        function openGuildRulesModal() {
+            document.getElementById('guild-rules-modal').style.display = 'flex';
+        }
+
+        // ==============================
+        // AUTHENTICATION FUNCTIONS
+        // ==============================
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const submitBtn = event.submitter;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'লগইন হচ্ছে...';
+
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                const isValidAccess = await validateUserAccess(user);
+                
+                if (!isValidAccess) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'লগইন';
+                    return;
+                }
+                
+                userRole = await checkUserRole(user.uid);
+                
+                alert('সফলভাবে লগইন করা হয়েছে।');
+                closeModal('auth-modal');
+                
+                // Hide auth overlay in topup section
+                const overlay = document.getElementById('topup-auth-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+                
+                // Refresh data after login
+                if (document.getElementById('tournament').classList.contains('active')) {
+                    fetchTournamentRegistrations();
+                }
+                if (document.getElementById('topup').classList.contains('active')) {
+                    fetchTopupOrders();
+                }
+                
+            } catch (error) {
+                alert('লগইন ব্যর্থ: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'লগইন';
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            if (APP_TYPE === 'ADMIN') {
+                alert("এডমিন অ্যাপে নতুন অ্যাকাউন্ট তৈরি করা যাবে না।");
+                return;
+            }
+            
+            const fullName = document.getElementById('reg-fullname').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const submitBtn = event.submitter;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'রেজিস্টার করা হচ্ছে...';
+            
+            try {
+                const adminsSnapshot = await db.collection(COLLECTIONS.ADMINS)
+                    .where('email', '==', email)
+                    .get();
+                
+                if (!adminsSnapshot.empty) {
+                    alert("এই ইমেইলটি এডমিন হিসেবে রেজিস্টার্ড। ইউজার অ্যাকাউন্ট তৈরি করা যাবে না।");
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'রেজিস্টার';
+                    return;
+                }
+                
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                await userCredential.user.updateProfile({ displayName: fullName });
+                
+                await db.collection(COLLECTIONS.USERS).doc(userCredential.user.uid).set({
+                    fullName: fullName,
+                    email: email,
+                    role: 'user',
+                    registrationDate: firebase.firestore.FieldValue.serverTimestamp(),
+                    appType: 'user'
+                });
+                
+                userRole = 'user';
+                
+                alert('রেজিস্ট্রেশন সফলভাবে সম্পূর্ণ হয়েছে! এখন আপনি লগইন আছেন।');
+                closeModal('auth-modal');
+                
+                // Hide auth overlay in topup section
+                const overlay = document.getElementById('topup-auth-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+                
+                // Refresh data after registration
+                if (document.getElementById('tournament').classList.contains('active')) {
+                    fetchTournamentRegistrations();
+                }
+                if (document.getElementById('topup').classList.contains('active')) {
+                    fetchTopupOrders();
+                }
+            } catch (error) {
+                alert('রেজিস্ট্রেশন ব্যর্থ: ' + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'রেজিস্টার';
+            }
+        }
+
+        function logout() {
+            auth.signOut().then(() => {
+                alert('সফলভাবে লগআউট করা হয়েছে।');
+                closeModal('profile-modal');
+                
+                // Show auth overlay in topup section
+                const overlay = document.getElementById('topup-auth-overlay');
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                }
+                
+                // Clear user specific data
+                userTournamentRegistrations = [];
+                document.getElementById('my-topup-orders').innerHTML = '<p class="text-center" style="font-family: var(--font-bn);">অর্ডার দেখতে লগইন করুন</p>';
+            });
+        }
+
+        // ==============================
+        // PACKAGE FUNCTIONS
+        // ==============================
+        function showPackagesByCategory(category) {
+            const packageDisplayEl = document.getElementById('package-options-display');
+            const selectedPackageNameInput = document.getElementById('selected-package-name');
+            const selectedPackagePriceInput = document.getElementById('selected-package-price');
+            const topupPriceInput = document.getElementById('topup-price');
+
+            // Reset selections
+            selectedPackageNameInput.value = '';
+            selectedPackagePriceInput.value = '';
+            topupPriceInput.value = '৳ 0 BDT';
+
+            // Clear all selected classes
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            if (!category || category === '') {
+                packageDisplayEl.innerHTML = '<p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">উপরে ধরণ নির্বাচন করুন</p>';
+                return;
+            }
+
+            // Filter packages based on category
+            let filteredPackages = allPackages.filter(pkg => {
+                if (!pkg.name) return false;
+                
+                const name = pkg.name.toLowerCase();
+                if (category === 'original') {
+                    return !name.includes('+');
+                } else if (category === 'combo') {
+                    return name.includes('+');
+                } else if (category === 'special') {
+                    return name.includes('weekly') || name.includes('monthly');
+                }
+                return false;
+            });
+            
+            if (filteredPackages.length === 0) {
+                packageDisplayEl.innerHTML = '<p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">এই ধরণের কোনো প্যাকেজ নেই।</p>';
+                return;
+            }
+
+            let packageHtml = '';
+            filteredPackages.forEach(pkg => {
+                packageHtml += `
+                    <div class="package-card glass-card" 
+                         onclick="selectPackage(this, '${pkg.name}', '${pkg.price}')">
+                        <i class="fas fa-gem"></i>
+                        <p><strong>${pkg.name}</strong></p>
+                        <p style="color: lightgreen;">৳ ${pkg.price}</p>
+                        <small style="font-size: 10px; opacity: 0.7;">
+                            ${pkg.name.includes('+') ? 'কম্বো অফার' : 'অরজিনাল প্যাকেজ'}
+                        </small>
+                    </div>
+                `;
+            });
+
+            packageDisplayEl.innerHTML = packageHtml;
+        }
+
+        function selectPackage(cardElement, name, price) {
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            cardElement.classList.add('selected');
+            
+            document.getElementById('selected-package-name').value = name;
+            document.getElementById('selected-package-price').value = price;
+            document.getElementById('topup-price').value = `৳ ${price} BDT`;
+        }
+
+        // ==============================
+        // NOTIFICATION SYSTEM
+        // ==============================
+        let shownNotifications = new Set();
+
+        function showToastNotification(message) {
+            try {
+                const notificationHash = message.substring(0, 20).replace(/[^a-zA-Z0-9]/g, '');
+                if (shownNotifications.has(notificationHash)) {
+                    return;
+                }
+                
+                shownNotifications.add(notificationHash);
+                
+                const toast = document.getElementById('notification-toast');
+                const messageEl = document.getElementById('toast-message');
+                
+                messageEl.textContent = message;
+                toast.classList.remove('hide');
+                toast.classList.add('show');
+                
+                startBadgeBlinking();
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    toast.classList.add('hide');
+                    setTimeout(() => {
+                        toast.classList.remove('hide');
+                    }, 300);
+                }, 5000);
+            } catch (error) {
+                console.error("Error showing toast notification:", error);
+            }
+        }
+
+        function showNotification(message) {
+            if (!currentUser) return;
+            
+            try {
+                const notificationHash = message.substring(0, 20).replace(/[^a-zA-Z0-9]/g, '');
+                
+                if (localStorage.getItem(`notification_${notificationHash}`)) {
+                    return;
+                }
+                
+                localStorage.setItem(`notification_${notificationHash}`, 'shown');
+                
+                notificationCount++;
+                updateNotificationBadge();
+                
+                showToastNotification(message);
+                
+                saveNotificationToFirestore(message);
+            } catch (error) {
+                console.error("Error in showNotification:", error);
+                notificationCount++;
+                updateNotificationBadge();
+            }
+        }
+
+        async function saveNotificationToFirestore(message) {
+            try {
+                const cleanMessage = message.replace(/[^\w\s\u0980-\u09FF.,!?@#\$%\^&\*()-_+=]/g, '');
+                
+                await db.collection(COLLECTIONS.NOTIFICATIONS).add({
+                    userId: currentUser.uid,
+                    message: cleanMessage,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                    read: false,
+                    appType: APP_TYPE,
+                    type: getNotificationType(cleanMessage)
+                });
+            } catch (error) {
+                console.error("Error saving notification:", error);
+            }
+        }
+
+        function getNotificationType(message) {
+            if (message.includes('টুর্নামেন্ট') || message.includes('রেজিস্ট্রেশন')) {
+                return 'tournament';
+            } else if (message.includes('টপ-আপ') || message.includes('অর্ডার')) {
+                return 'topup';
+            } else if (message.includes('ক্রেডেনশিয়াল') || message.includes('কাস্টম কোড')) {
+                return 'credentials';
+            } else if (message.includes('নতুন টুর্নামেন্ট')) {
+                return 'new_tournament';
+            } else if (message.includes('প্রাইজ আপডেট')) {
+                return 'price_update';
+            }
+            return 'general';
+        }
+
+        async function loadNotifications() {
+            if (!currentUser) return;
+            
+            try {
+                const snapshot = await db.collection(COLLECTIONS.NOTIFICATIONS)
+                    .where('userId', '==', currentUser.uid)
+                    .orderBy('timestamp', 'desc')
+                    .limit(50)
+                    .get();
+                
+                const notificationsList = document.getElementById('notifications-list');
+                notificationsList.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    notificationsList.innerHTML = '<p class="text-center" style="font-family: var(--font-bn);">কোনো নোটিফিকেশন নেই।</p>';
+                    return;
+                }
+                
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const timeAgo = getTimeAgo(data.timestamp?.toDate());
+                    const icon = getNotificationIcon(data.type);
+                    const notificationItem = document.createElement('div');
+                    notificationItem.className = 'glass-card';
+                    notificationItem.style.padding = '10px';
+                    notificationItem.style.marginBottom = '10px';
+                    notificationItem.style.borderLeft = data.read ? '3px solid #4CAF50' : '3px solid var(--primary-color)';
+                    
+                    notificationItem.innerHTML = `
+                        <div style="display: flex; align-items: start; gap: 10px;">
+                            <div style="color: ${data.read ? '#4CAF50' : 'var(--primary-color)'}; font-size: 20px;">
+                                ${icon}
+                            </div>
+                            <div style="flex: 1;">
+                                <p style="font-family: var(--font-bn); margin-bottom: 5px;">${data.message}</p>
+                                <small style="opacity: 0.7;">${timeAgo}</small>
+                            </div>
+                        </div>
+                    `;
+                    
+                    notificationsList.appendChild(notificationItem);
+                });
+            } catch (error) {
+                console.error("Error loading notifications:", error);
+            }
+        }
+
+        function getNotificationIcon(type) {
+            switch(type) {
+                case 'tournament': return '🏆';
+                case 'topup': return '💎';
+                case 'credentials': return '🔑';
+                case 'new_tournament': return '🆕';
+                case 'price_update': return '💰';
+                default: return '🔔';
+            }
+        }
+
+        async function markNotificationsAsRead() {
+            if (!currentUser) return;
+            
+            try {
+                const snapshot = await db.collection(COLLECTIONS.NOTIFICATIONS)
+                    .where('userId', '==', currentUser.uid)
+                    .where('read', '==', false)
+                    .get();
+                
+                const batch = db.batch();
+                snapshot.docs.forEach(doc => {
+                    batch.update(doc.ref, { read: true });
+                });
+                
+                await batch.commit();
+                
+                notificationCount = 0;
+                updateNotificationBadge();
+                stopBadgeBlinking();
+            } catch (error) {
+                console.error("Error marking notifications as read:", error);
+            }
+        }
+
+        function startBadgeBlinking() {
+            if (isNotificationBadgeBlinking) return;
+            
+            isNotificationBadgeBlinking = true;
+            const badge = document.getElementById('notification-badge');
+            badge.classList.add('blink');
+            
+            notificationTimeout = setTimeout(() => {
+                stopBadgeBlinking();
+            }, 30000);
+        }
+
+        function stopBadgeBlinking() {
+            isNotificationBadgeBlinking = false;
+            const badge = document.getElementById('notification-badge');
+            badge.classList.remove('blink');
+            
+            if (notificationTimeout) {
+                clearTimeout(notificationTimeout);
+                notificationTimeout = null;
+            }
+        }
+
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notification-badge');
+            if (notificationCount > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = notificationCount > 9 ? '9+' : notificationCount;
+                
+                if (!isNotificationBadgeBlinking) {
+                    startBadgeBlinking();
+                }
+            } else {
+                badge.style.display = 'none';
+                badge.textContent = '0';
+                stopBadgeBlinking();
+            }
+        }
+
+        function getTimeAgo(date) {
+            if (!date) return 'সময় জানা নেই';
+            
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            
+            if (diffInSeconds < 60) return 'এইমাত্র';
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} মিনিট আগে`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} ঘন্টা আগে`;
+            if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 86400)} দিন আগে`;
+            
+            return date.toLocaleDateString('bn-BD');
+        }
+
+        // ==============================
+        // DATA FETCHING FUNCTIONS - FIXED FOR PUBLIC ACCESS
+        // ==============================
+        function startBannerSlider(sliderId, bannerData, interval = 3000) {
+            const sliderEl = document.getElementById(sliderId);
+            
+            let currentInterval = sliderEl.dataset.interval;
+            if (currentInterval) clearInterval(parseInt(currentInterval));
+            
+            if (!bannerData || bannerData.length === 0) {
+                sliderEl.innerHTML = '<div class="banner-slide active" style="background-image: linear-gradient(to right, #1f005c, #870160); opacity:1;">স্বাগতম!</div>';
+                return;
+            }
+
+            let slidesHTML = '';
+            let dotsHTML = '<div class="slider-dots">';
+            bannerData.forEach((banner, index) => {
+                const activeClass = index === 0 ? 'active' : '';
+                slidesHTML += `<div class="banner-slide ${activeClass}" style="background-image: url('${banner.url}');"></div>`;
+                dotsHTML += `<span class="dot ${activeClass}" data-index="${index}"></span>`;
+            });
+            dotsHTML += '</div>';
+            sliderEl.innerHTML = slidesHTML + dotsHTML;
+
+            const slides = sliderEl.querySelectorAll('.banner-slide');
+            const dots = sliderEl.querySelectorAll('.dot');
+            let slideIndex = 0;
+            
+            if (slides.length <= 1) return;
+
+            const showSlide = (index) => {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                if(slides[index]) slides[index].classList.add('active');
+                if(dots[index]) dots[index].classList.add('active');
+            };
+
+            const showNextBanner = () => {
+                slideIndex = (slideIndex + 1) % slides.length;
+                showSlide(slideIndex);
+            };
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    slideIndex = index;
+                    showSlide(slideIndex);
+                    clearInterval(currentInterval);
+                    currentInterval = setInterval(showNextBanner, interval);
+                    sliderEl.dataset.interval = currentInterval;
+                });
+            });
+
+            currentInterval = setInterval(showNextBanner, interval);
+            sliderEl.dataset.interval = currentInterval;
+        }
+
+        async function fetchBanners(type = 'home') {
+            const sliderId = type === 'home' ? 'home-banner-slider' : 'topup-banner-slider';
+            const sliderEl = document.getElementById(sliderId);
+            let bannerData = [];
+
+            sliderEl.innerHTML = '<p class="text-center" style="padding-top: 55px; font-family: var(--font-bn);">ব্যানার লোড হচ্ছে...</p>';
+
+            try {
+                if (type === 'home') {
+                    const doc = await db.collection(COLLECTIONS.SETTINGS).doc('banners').get();
+                    if (doc.exists) {
+                        const data = doc.data();
+                        if (data.banner1) bannerData.push({ url: data.banner1 });
+                        if (data.banner2) bannerData.push({ url: data.banner2 });
+                        if (data.banner3) bannerData.push({ url: data.banner3 });
+                        if (data.banner4) bannerData.push({ url: data.banner4 });
+                    }
+                } else if (type === 'topup') {
+                    const snapshot = await db.collection(COLLECTIONS.TOPUP_BANNERS).get();
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        if (data.url) bannerData.push({ url: data.url });
+                    });
+                }
+                
+                if(bannerData.length === 0) {
+                    sliderEl.innerHTML = `<p class="text-center" style="padding-top: 55px; font-family: var(--font-bn);">**${type === 'home' ? 'হোম' : 'টপ-আপ'}** এর জন্য ব্যানার নেই</p>`;
+                    return;
+                }
+
+                startBannerSlider(sliderId, bannerData);
+            } catch (error) {
+                console.error(`Error fetching ${type} banners:`, error);
+            }
+        }
+
+        async function fetchPlayers() {
+            const playerListEl = document.getElementById('player-list');
+            playerListEl.innerHTML = '<p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">প্লেয়ার লোড হচ্ছে...</p>';
+            try {
+                const snapshot = await db.collection(COLLECTIONS.PLAYERS).get();
+                playerListEl.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const card = `
+                        <div class="player-card glass-card" onclick="showPlayerDetails('${doc.id}')">
+                            <img src="${data.originalPicUrl || 'https://via.placeholder.com/60'}" alt="${data.originalName}">
+                            <div class="player-info">
+                                <h3>${data.originalName}</h3>
+                                <p>Lv. ${data.level || 'N/A'} | UID: ${data.uid || 'N/A'}</p>
+                            </div>
+                        </div>
+                    `;
+                    playerListEl.innerHTML += card;
+                });
+            } catch (error) {
+                console.error("Error fetching players:", error);
+            }
+        }
+
+        // Player Details Function
+        async function showPlayerDetails(playerId) {
+            const detailsEl = document.getElementById('player-details');
+            detailsEl.innerHTML = '<p class="text-center">Loading...</p>';
+            document.getElementById('player-detail-modal').style.display = 'block';
+
+            try {
+                const doc = await db.collection(COLLECTIONS.PLAYERS).doc(playerId).get();
+                if (doc.exists) {
+                    const data = doc.data();
+                    detailsEl.innerHTML = `
+                        <img src="${data.gameProfilePicUrl || 'https://via.placeholder.com/600x150?text=Game+Profile'}" style="width:100%; max-height:150px; object-fit:cover; border-radius:10px;">
+                        <img src="${data.originalPicUrl || 'https://via.placeholder.com/100'}" alt="Original Profile" style="width: 100px; height: 100px; border-radius: 50%; margin-top: -50px; border: 5px solid var(--glass-color);">
+                        <h3 class="mt-10">${data.originalName}</h3>
+                        <p><strong>FF Name:</strong> ${data.gameName || 'N/A'}</p>
+                        <p><strong>Level:</strong> ${data.level || 'N/A'}</p>
+                        <div class="uid-copy">
+                            <strong>UID:</strong> <span>${data.uid || 'N/A'}</span>
+                            <button class="glass-button" onclick="navigator.clipboard.writeText('${data.uid || ''}'); alert('UID Copied!');" style="padding: 5px 10px;">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <h4 class="mt-20">যোগাযোগ</h4>
+                        <div class="social-icons mt-10">
+                            ${data.phoneNumber ? `<a href="tel:${data.phoneNumber}"><i class="fas fa-phone-alt"></i></a>` : ''}
+                            ${data.facebookId ? `<a href="${data.facebookId}" target="_blank"><i class="fab fa-facebook"></i></a>` : ''}
+                            ${data.whatsappNumber ? `<a href="https://wa.me/${data.whatsappNumber}" target="_blank"><i class="fab fa-whatsapp"></i></a>` : ''}
+                            ${data.telegramId ? `<a href="${data.telegramId}" target="_blank"><i class="fab fa-telegram"></i></a>` : ''}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error("Error fetching player details:", error);
+            }
+        }
+
+        async function fetchTournamentRegistrations() {
+            if (!currentUser) return;
+            
+            try {
+                realtimeListeners.forEach(unsubscribe => unsubscribe());
+                realtimeListeners = [];
+
+                const registrationListener = db.collection(COLLECTIONS.TOURNAMENT_REGISTRATIONS)
+                    .where('userId', '==', currentUser.uid)
+                    .onSnapshot((snapshot) => {
+                        userTournamentRegistrations = [];
+                        let hasUpdates = false;
+                        
+                        snapshot.forEach(doc => {
+                            const data = doc.data();
+                            userTournamentRegistrations.push({ id: doc.id, ...data });
+                            
+                            if (data.roomUID && data.roomPassword && !data.userNotified) {
+                                hasUpdates = true;
+                                showNotification('নতুন টুর্নামেন্ট ক্রেডেনশিয়াল পাওয়া গেছে!');
+                                doc.ref.update({ userNotified: true });
+                            }
+                            
+                            if (data.status === 'Approved' && !data.userNotified) {
+                                hasUpdates = true;
+                                showNotification('আপনার টুর্নামেন্ট রেজিস্ট্রেশন অনুমোদিত হয়েছে!');
+                                doc.ref.update({ userNotified: true });
+                            }
+                        });
+                        
+                        if (hasUpdates) {
+                            updateNotificationBadge();
+                        }
+                        
+                        if (document.getElementById('tournament').classList.contains('active')) {
+                            fetchTournamentListOnly();
+                        }
+                    }, (error) => {
+                        console.error("Registration listener error:", error);
+                    });
+                
+                realtimeListeners.push(registrationListener);
+            } catch (error) {
+                console.error("Error setting up registration listener:", error);
+            }
+        }
+
+        async function fetchTopupOrders() {
+            const orderListEl = document.getElementById('my-topup-orders');
+            orderListEl.innerHTML = '<p class="text-center" style="font-family: var(--font-bn);">অর্ডার লোড হচ্ছে...</p>';
+            
+            if (!currentUser) {
+                orderListEl.innerHTML = '<p class="text-center" style="font-family: var(--font-bn);">অর্ডার দেখতে লগইন করুন</p>';
+                return;
+            }
+            
+            try {
+                const topupListenerIndex = realtimeListeners.findIndex(l => l.name === 'topup');
+                if (topupListenerIndex > -1) {
+                    realtimeListeners[topupListenerIndex]();
+                    realtimeListeners.splice(topupListenerIndex, 1);
+                }
+
+                const topupListener = db.collection(COLLECTIONS.TOPUP_ORDERS)
+                    .where('userId', '==', currentUser.uid)
+                    .orderBy('orderDate', 'desc')
+                    .onSnapshot((snapshot) => {
+                        orderListEl.innerHTML = '';
+                        
+                        if (snapshot.empty) {
+                            orderListEl.innerHTML = '<p class="text-center" style="font-family: var(--font-bn);">কোনো অর্ডার নেই।</p>';
+                            return;
+                        }
+                        
+                        let ordersHtml = '';
+                        let hasNewUpdates = false;
+                        
+                        snapshot.forEach(doc => {
+                            const data = doc.data();
+                            const statusText = getStatusInBengali(data.status);
+                            const statusClass = getStatusClass(data.status);
+                            
+                            if ((data.status === 'Delivered' || data.status === 'Problem' || data.status === 'Delayed') && !data.userNotified) {
+                                hasNewUpdates = true;
+                                showNotification(`আপনার টপ-আপ অর্ডার স্ট্যাটাস আপডেট: ${statusText}`);
+                                doc.ref.update({ userNotified: true });
+                            }
+                            
+                            ordersHtml += `
+                                <div class="glass-card topup-order-card">
+                                    <p><strong>প্যাকেজ:</strong> ${data.packageName} | <strong>প্রাইস:</strong> ${data.price} ৳</p>
+                                    <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 5px 0;">
+                                    <p><strong>আইডি নাম:</strong> ${data.clientName} | <strong>UID:</strong> ${data.uid}</p>
+                                    <p><strong>পেমেন্ট মাধ্যম:</strong> ${data.paymentMethod} | <strong>TrxID:</strong> ${data.trxId}</p>
+                                    <p><strong>প্রেরকের নাম্বার:</strong> ${data.senderNumber}</p>
+                                    <p><strong>অর্ডারের তারিখ:</strong> ${data.orderDate ? new Date(data.orderDate.toDate()).toLocaleString('bn-BD') : 'N/A'}</p>
+                                    <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 5px 0;">
+                                    <p style="text-align: center;"><strong>স্ট্যাটাস:</strong> <span class="status-badge ${statusClass}">${statusText}</span></p>
+                                    ${data.delayReason ? `<p style="color: #2196F3; font-size: 12px; margin-top: 5px;"><strong>কারণ:</strong> ${data.delayReason}</p>` : ''}
+                                    ${data.problemReason ? `<p style="color: var(--primary-color); font-size: 12px; margin-top: 5px;"><strong>কারণ:</strong> ${data.problemReason}</p>` : ''}
+                                </div>
+                            `;
+                        });
+                        
+                        orderListEl.innerHTML = ordersHtml;
+                        
+                        if (hasNewUpdates) {
+                            updateNotificationBadge();
+                        }
+                    }, (error) => {
+                        console.error("Topup orders listener error:", error);
+                    });
+                
+                topupListener.name = 'topup';
+                realtimeListeners.push(topupListener);
+                
+            } catch (error) {
+                console.error("Error fetching topup orders:", error);
+            }
+        }
+
+        async function fetchPackages() {
+            try {
+                const snapshot = await db.collection(COLLECTIONS.PACKAGES).get();
+                allPackages = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allPackages.push(data);
+                });
+                
+                console.log("Packages loaded successfully:", allPackages.length);
+                
+                if (document.getElementById('topup').classList.contains('active')) {
+                    showPackagesByCategory('');
+                }
+            } catch (error) {
+                console.error("Error fetching packages:", error);
+            }
+        }
+
+        async function fetchTournamentListOnly() {
+            const tournamentListEl = document.getElementById('tournament-list');
+            tournamentListEl.innerHTML = '<p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">টুর্নামেন্ট লোড হচ্ছে...</p>';
+            
+            tournamentDataCache = {};
+            
+            try {
+                const snapshot = await db.collection(COLLECTIONS.TOURNAMENTS).where('status', '==', 'active').get();
+                tournamentListEl.innerHTML = '';
+                
+                let activeTournaments = [];
+                const now = new Date();
+
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    let isExpired = false;
+
+                    if (data.date && data.time) {
+                        const tournamentDateTime = new Date(`${data.date}T${data.time}:00`);
+                        if (now.getTime() > tournamentDateTime.getTime()) {
+                            isExpired = true;
+                        }
+                    }
+                    if (data.deadline && isDeadlinePassed(data.deadline)) {
+                        isExpired = true;
+                    }
+                    
+                    if (!isExpired) {
+                        activeTournaments.push({ id: doc.id, data: data });
+                        tournamentDataCache[doc.id] = data;
+                    }
+                });
+
+                if (activeTournaments.length === 0) {
+                    tournamentListEl.innerHTML = '<p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">বর্তমানে কোনো সক্রিয় টুর্নামেন্ট নেই।</p>';
+                } else {
+                    activeTournaments.forEach(t => {
+                        const data = t.data;
+                        const formattedDT = formatDateTime(data.date, data.time);
+
+                        const card = `
+                            <div class="glass-card" style="padding: 0; overflow: hidden; position: relative;">
+                                <img src="${data.bannerUrl || 'https://via.placeholder.com/400x150?text=Tournament+Banner'}" 
+                                    alt="Tournament Banner" style="width: 100%; height: 100px; object-fit: cover;">
+                                <div style="padding: 10px;">
+                                    <h3 style="font-size: 18px; color: var(--primary-color); font-family: var(--font-bn);">${data.title}</h3>
+                                    <p style="font-size: 14px;">🎮 মোড: ${data.mode || 'N/A'} | টাইপ: ${data.type || 'N/A'}</p>
+                                    <p style="font-size: 14px;">💸 <span style="color: lightgreen;">প্রাইজ: ${data.prize}</span></p>
+                                    <p style="font-size: 12px; opacity: 0.8;">📅 ${formattedDT}</p>
+                                    <button class="submit-btn" style="width:100%; padding: 8px 10px; margin-top: 10px; font-size: 14px;" 
+                                            onclick="openTournamentModal('${t.id}')">
+                                        বিস্তারিত ও রেজিস্ট্রেশন
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        tournamentListEl.innerHTML += card;
+                    });
+                }
+            } catch (error) {
+                console.error("Error fetching tournaments:", error);
+                tournamentListEl.innerHTML = '<p class="text-center" style="grid-column: 1 / -1; font-family: var(--font-bn);">টুর্নামেন্ট লোড করতে সমস্যা।</p>';
+            }
+        }
+
+        async function fetchTournamentAndTopup() {
+            await fetchTournamentListOnly();
+            if (currentUser) {
+                await fetchTournamentRegistrations();
+            }
+            await fetchPackages();
+        }
+
+        // ==============================
+        // TOURNAMENT FUNCTIONS WITH AUTH CHECK
+        // ==============================
+        function updateRegistrationFormFields(mode, type) {
+            const dynamicFieldsEl = document.getElementById('dynamic-player-fields');
+            dynamicFieldsEl.innerHTML = '';
+            
+            let numPlayers = 4;
+            if (mode === 'BR-RANK') {
+                if (type === 'SOLO') numPlayers = 1;
+                else if (type === 'DUO') numPlayers = 2;
+                else numPlayers = 4;
+            }
+            
+            for (let i = 1; i <= numPlayers; i++) {
+                const isCaptain = i === 1;
+                const requiredAttr = isCaptain ? 'required' : '';
+                const fieldHTML = `
+                    <div class="player-input-group" data-player-id="${i}">
+                        <h4 style="margin-top: 15px; font-family: var(--font-bn); color: ${isCaptain ? 'var(--primary-color)' : 'lightskyblue'};">
+                            ${i === 1 ? 'প্লেয়ার ১ (ক্যাপ্টেন)' : `প্লেয়ার ${i}`} 
+                            ${isCaptain ? '' : ' (ঐচ্ছিক)'}
+                        </h4>
+                        <div class="form-group">
+                            <label for="player${i}-name">নাম ${isCaptain ? '(*বাধ্যতামূলক)' : '(ঐচ্ছিক)'}</label>
+                            <input type="text" id="player${i}-name" class="glass-input" ${requiredAttr}>
+                        </div>
+                        <div class="form-group">
+                            <label for="player${i}-uid">UID ${isCaptain ? '(*বাধ্যতামূলক)' : '(ঐচ্ছিক)'}</label>
+                            <input type="text" id="player${i}-uid" class="glass-input" ${requiredAttr}>
+                        </div>
+                        <div class="form-group">
+                            <label for="player${i}-phone">ফোন নাম্বার ${isCaptain ? '(*বাধ্যতামূলক)' : '(ঐচ্ছিক)'}</label>
+                            <input type="tel" id="player${i}-phone" class="glass-input" ${requiredAttr}>
+                        </div>
+                    </div>
+                `;
+                dynamicFieldsEl.innerHTML += fieldHTML;
+            }
+        }
+
+        let currentTournamentId = null;
+        let userRegisteredTournament = null;
+
+        function openTournamentModal(id) {
+            const data = tournamentDataCache[id];
+            if (!data) {
+                alert("টুর্নামেন্টের ডেটা খুঁজে পাওয়া যায়নি।");
+                return;
+            }
+
+            currentTournamentId = id;
+            userRegisteredTournament = userTournamentRegistrations.find(reg => reg.tournamentId === id);
+            
+            const formattedDT = formatDateTime(data.date, data.time);
+            document.getElementById('tournament-title').textContent = data.title;
+            document.getElementById('t-modal-banner').src = data.bannerUrl || 'https://via.placeholder.com/500x150?text=Tournament+Banner';
+            document.getElementById('t-detail-mode').textContent = data.mode || 'N/A';
+            document.getElementById('t-detail-type').textContent = data.type || 'N/A';
+            document.getElementById('t-detail-prize').textContent = data.prize;
+            document.getElementById('t-detail-price').textContent = `৳ ${data.price} BDT`;
+            document.getElementById('t-detail-datetime').textContent = formattedDT;
+            document.getElementById('t-detail-deadline').textContent = data.deadline ? data.deadline.split('-').reverse().join('/') : 'N/A';
+            document.getElementById('t-rules-content').textContent = data.rules;
+            document.getElementById('tournament-price').value = `৳ ${data.price} BDT`;
+            document.getElementById('t-doc-id-for-reg').value = id;
+            document.getElementById('reg-mode').textContent = data.mode || 'N/A';
+            document.getElementById('reg-type').textContent = data.type || 'N/A';
+
+            const regButton = document.getElementById('reg-button');
+            const receiptButton = document.getElementById('receipt-button');
+            const customCodeButton = document.getElementById('custom-code-button');
+            const deadlineWarning = document.getElementById('deadline-warning');
+
+            if (userRegisteredTournament) {
+                regButton.style.display = 'none';
+                receiptButton.style.display = 'inline-block';
+                
+                if (userRegisteredTournament.roomUID && userRegisteredTournament.roomPassword && userRegisteredTournament.status === 'Approved') {
+                    customCodeButton.style.display = 'inline-block';
+                } else {
+                    customCodeButton.style.display = 'none';
+                }
+                
+                deadlineWarning.style.display = 'none';
+            } else if (data.deadline && isDeadlinePassed(data.deadline)) {
+                regButton.style.display = 'inline-block';
+                regButton.disabled = true;
+                regButton.textContent = 'রেজিস্ট্রেশন বন্ধ';
+                receiptButton.style.display = 'none';
+                customCodeButton.style.display = 'none';
+                deadlineWarning.style.display = 'block';
+            } else {
+                regButton.style.display = 'inline-block';
+                regButton.disabled = false;
+                regButton.textContent = 'অংশগ্রহণ';
+                receiptButton.style.display = 'none';
+                customCodeButton.style.display = 'none';
+                deadlineWarning.style.display = 'none';
+            }
+
+            updateRegistrationFormFields(data.mode, data.type);
+            showDetailsView();
+            document.getElementById('tournament-modal').style.display = 'flex';
+        }
+
+        // Auth check functions for tournament
+        function checkAuthForTournamentRegistration() {
+            if (!currentUser) {
+                alert("টুর্নামেন্টে রেজিস্ট্রেশন করতে লগইন করুন।");
+                openAuthModal();
+                return;
+            }
+            
+            if (userRegisteredTournament) {
+                showMyRegistrationModal();
+                return;
+            }
+            
+            const deadline = tournamentDataCache[currentTournamentId]?.deadline;
+            if (deadline && isDeadlinePassed(deadline)) {
+                alert("রেজিস্ট্রেশনের সময়সীমা শেষ হয়েছে।");
+                return;
+            }
+            
+            toggleRegistrationForm();
+        }
+
+        function checkAuthForRegistrationReceipt() {
+            if (!currentUser) {
+                alert("রশিদ দেখতে লগইন করুন।");
+                openAuthModal();
+                return;
+            }
+            showMyRegistrationModal();
+        }
+
+        function checkAuthForCustomCode() {
+            if (!currentUser) {
+                alert("ক্রেডেনশিয়াল দেখতে লগইন করুন।");
+                openAuthModal();
+                return;
+            }
+            showCustomCodeModal();
+        }
+
+        function showCustomCodeModal() {
+            if (!userRegisteredTournament) return;
+            
+            document.getElementById('room-uid').textContent = userRegisteredTournament.roomUID || 'N/A';
+            document.getElementById('room-password').textContent = userRegisteredTournament.roomPassword || 'N/A';
+            
+            closeModal('tournament-modal');
+            document.getElementById('custom-code-modal').style.display = 'flex';
+        }
+
+        function showMyRegistrationModal() {
+            if (!userRegisteredTournament) return;
+            
+            const reg = userRegisteredTournament;
+            const detailsEl = document.getElementById('registration-receipt-details');
+            const statusText = getStatusInBengali(reg.status);
+            const statusClass = getStatusClass(reg.status);
+            
+            let playersHtml = '';
+            if (reg.players) {
+                playersHtml += `<h4 style="margin-top: 15px; color: var(--primary-color);">টিম সদস্যবৃন্দ:</h4>`;
+                Object.keys(reg.players).sort().forEach(key => {
+                    const player = reg.players[key];
+                    if (player.name) {
+                        playersHtml += `<p style="margin-left: 10px; font-size: 14px;">
+                            <strong>${player.name}</strong> ${player.isCaptain ? '(ক্যাপ্টেন)' : ''} - UID: ${player.uid}
+                        </p>`;
+                    }
+                });
+            }
+            
+            let statusMessage = '';
+            if (reg.status === 'Problem' && reg.problemReason) {
+                statusMessage = `<p style="color: var(--primary-color); margin-top: 10px;"><strong>কারণ:</strong> ${reg.problemReason}</p>`;
+            } else if (reg.status === 'Delayed' && reg.delayReason) {
+                statusMessage = `<p style="color: #2196F3; margin-top: 10px;"><strong>কারণ:</strong> ${reg.delayReason}</p>`;
+            }
+            
+            detailsEl.innerHTML = `
+                <div class="glass-card" style="padding: 15px;">
+                    <h3 style="text-align: center; color: var(--primary-color);">${reg.tournamentTitle || 'টুর্নামেন্ট'}</h3>
+                    <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 8px 0;">
+                    <p><strong>মোড/টাইপ:</strong> ${reg.tournamentMode} / ${reg.tournamentType}</p>
+                    <p><strong>টিম নাম:</strong> ${reg.teamName}</p>
+                    <p><strong>ক্যাপ্টেন ফোন:</strong> ${reg.contactNumber}</p>
+                    ${playersHtml}
+                    <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 8px 0;">
+                    <p><strong>এন্ট্রি ফি:</strong> ${reg.pricePaid || reg.price} ৳</p>
+                    <p><strong>পেমেন্ট মাধ্যম:</strong> ${reg.paymentMethod} | <strong>TrxID:</strong> ${reg.trxId}</p>
+                    <p><strong>প্রেরকের নাম্বার:</strong> ${reg.senderNumber}</p>
+                    <p><strong>রেজিস্ট্রেশনের তারিখ:</strong> ${reg.registrationDate ? new Date(reg.registrationDate.toDate()).toLocaleString('bn-BD') : 'N/A'}</p>
+                    <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 8px 0;">
+                    <p style="text-align: center;"><strong>বর্তমান স্ট্যাটাস:</strong> <span class="status-badge ${statusClass}">${statusText}</span></p>
+                    ${statusMessage}
+                </div>
+            `;
+            
+            closeModal('tournament-modal');
+            document.getElementById('tournament-registration-modal').style.display = 'flex';
+        }
+
+        function showDetailsView() {
+            document.getElementById('tournament-details-view').style.display = 'block';
+            document.getElementById('registration-form').style.display = 'none';
+            document.getElementById('rules-view').style.display = 'none';
+        }
+
+        function showRules() {
+            document.getElementById('tournament-details-view').style.display = 'none';
+            document.getElementById('registration-form').style.display = 'none';
+            document.getElementById('rules-view').style.display = 'block';
+        }
+
+        function toggleRegistrationForm() {
+            document.getElementById('tournament-details-view').style.display = 'none';
+            document.getElementById('rules-view').style.display = 'none';
+            document.getElementById('registration-form').style.display = 'block';
+        }
+
+        function openPaymentRulesModal() {
+            document.getElementById('payment-rules-modal').style.display = 'flex';
+        }
+
+        async function submitTournamentRegistration(event) {
+            event.preventDefault();
+
+            if (!currentUser) {
+                alert("টুর্নামেন্টে রেজিস্ট্রেশন করতে লগইন করুন।");
+                openAuthModal();
+                return;
+            }
+            
+            if (userRegisteredTournament) {
+                alert("আপনি ইতিমধ্যেই এই টুর্নামেন্টে রেজিস্ট্রেশন করেছেন।");
+                closeModal('tournament-modal');
+                return;
+            }
+
+            const submitBtn = event.submitter;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'জমা দেওয়া হচ্ছে...';
+
+            const playerInputs = document.querySelectorAll('#dynamic-player-fields .player-input-group');
+            let playersData = {};
+            
+            playerInputs.forEach((group, index) => {
+                const i = index + 1;
+                const name = document.getElementById(`player${i}-name`)?.value || '';
+                const uid = document.getElementById(`player${i}-uid`)?.value || '';
+                const phone = document.getElementById(`player${i}-phone`)?.value || '';
+                const isCaptain = i === 1;
+
+                if (name && uid) {
+                    playersData[`player${i}`] = { name, uid, phone, isCaptain };
+                }
+            });
+
+            if (!playersData.player1 || !playersData.player1.name || !playersData.player1.uid) {
+                alert("ক্যাপ্টেনের নাম এবং UID অবশ্যই প্রয়োজন।");
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'পেমেন্ট ও অংশগ্রহণ নিশ্চিত করুন';
+                return;
+            }
+
+            const formData = {
+                tournamentId: document.getElementById('t-doc-id-for-reg').value,
+                tournamentTitle: document.getElementById('tournament-title').textContent,
+                tournamentMode: document.getElementById('t-detail-mode').textContent,
+                tournamentType: document.getElementById('t-detail-type').textContent,
+                teamName: document.getElementById('team-name').value,
+                contactNumber: document.getElementById('contact-number').value,
+                pricePaid: document.getElementById('tournament-price').value.replace('৳ ', '').replace(' BDT', ''),
+                paymentMethod: document.getElementById('payment-method').value,
+                trxId: document.getElementById('trx-id').value,
+                senderNumber: document.getElementById('sender-number').value,
+                players: playersData,
+                registrationDate: firebase.firestore.FieldValue.serverTimestamp(),
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                userName: currentUser.displayName || currentUser.email.split('@')[0],
+                userRole: userRole,
+                appType: APP_TYPE,
+                status: 'Pending',
+                userNotified: false,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                await db.collection(COLLECTIONS.TOURNAMENT_REGISTRATIONS).add(formData);
+                alert("আপনার রেজিস্ট্রেশন জমা দেওয়া হয়েছে। অ্যাডমিন অনুমোদনের পর স্ট্যাটাস আপডেট হবে।");
+                
+                showNotification('টুর্নামেন্ট রেজিস্ট্রেশন জমা দেওয়া হয়েছে! অ্যাডমিন অনুমোদনের অপেক্ষায়।');
+                
+                closeModal('tournament-modal');
+                document.getElementById('registration-form').reset();
+                fetchTournamentRegistrations();
+            } catch (error) {
+                alert("রেজিস্ট্রেশন জমা দিতে সমস্যা: " + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'পেমেন্ট ও অংশগ্রহণ নিশ্চিত করুন';
+            }
+        }
+
+        // ==============================
+        // TOPUP FUNCTIONS WITH AUTH CHECK
+        // ==============================
+        function checkAuthAndSubmitTopup(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                alert("টপ-আপ অর্ডার করতে লগইন করুন।");
+                openAuthModal();
+                return;
+            }
+            
+            submitTopupOrder(event);
+        }
+
+        async function submitTopupOrder(event) {
+            const packageName = document.getElementById('selected-package-name').value;
+            const packagePrice = document.getElementById('selected-package-price').value;
+            
+            if (!packageName || !packagePrice) {
+                alert("দয়া করে একটি প্যাকেজ নির্বাচন করুন।");
+                return;
+            }
+            
+            if (!currentUser) {
+                alert("টপ-আপ অর্ডার করতে লগইন করুন।");
+                openAuthModal();
+                return;
+            }
+
+            const submitBtn = event.submitter;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'অর্ডার করা হচ্ছে...';
+
+            const orderData = {
+                clientName: document.getElementById('topup-id-name').value,
+                uid: document.getElementById('topup-uid').value,
+                clientPhone: document.getElementById('topup-phone').value,
+                packageName: packageName,
+                price: packagePrice,
+                paymentMethod: document.getElementById('topup-payment-method').value,
+                trxId: document.getElementById('topup-trx-id').value,
+                senderNumber: document.getElementById('topup-sender-number').value,
+                orderDate: firebase.firestore.FieldValue.serverTimestamp(),
+                status: 'Pending',
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                userName: currentUser.displayName || currentUser.email.split('@')[0],
+                userRole: userRole,
+                appType: APP_TYPE,
+                userNotified: false,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                await db.collection(COLLECTIONS.TOPUP_ORDERS).add(orderData);
+                alert("আপনার অর্ডার জমা দেওয়া হয়েছে। দ্রুত ডেলিভারি দেওয়া হবে।");
+                
+                showNotification('টপ-আপ অর্ডার দেওয়া হয়েছে! অ্যাডমিন প্রসেসিং শুরু করবে।');
+                
+                document.getElementById('topup-form').reset();
+                document.getElementById('topup-price').value = '৳ 0 BDT';
+                document.getElementById('selected-package-name').value = '';
+                document.getElementById('selected-package-price').value = '';
+                document.getElementById('package-category').value = '';
+                document.querySelectorAll('.package-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                showPackagesByCategory('');
+                
+                fetchTopupOrders();
+                
+            } catch (error) {
+                alert("অর্ডার জমা দিতে সমস্যা: " + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'অর্ডার ও পেমেন্ট করুন';
+            }
+        }
+
+        // ==============================
+        // SEARCH FUNCTION
+        // ==============================
+        let searchTimeout;
+        async function handleSearch(query) {
+            clearTimeout(searchTimeout);
+            const resultsEl = document.getElementById('search-results');
+            
+            if (query.length < 1) {
+                resultsEl.innerHTML = '';
+                return;
+            }
+
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const nameQuery = query.toLowerCase();
+                    
+                    const snapshot = await db.collection(COLLECTIONS.PLAYERS).get();
+                    
+                    const allPlayers = [];
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        data.id = doc.id;
+                        allPlayers.push(data);
+                    });
+
+                    const filteredPlayers = allPlayers.filter(player => {
+                        return (
+                            (player.originalName && player.originalName.toLowerCase().includes(nameQuery)) ||
+                            (player.gameName && player.gameName.toLowerCase().includes(nameQuery)) ||
+                            (player.uid && player.uid.includes(query)) ||
+                            (player.level && player.level.toString().includes(query))
+                        );
+                    });
+
+                    resultsEl.innerHTML = '';
+                    
+                    if (filteredPlayers.length === 0) {
+                        resultsEl.innerHTML = '<p style="padding: 10px; font-family: var(--font-bn);">কোন ফলাফল নেই</p>';
+                        return;
+                    }
+
+                    filteredPlayers.forEach(player => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'glass-card';
+                        resultItem.style.padding = '10px';
+                        resultItem.style.marginTop = '5px';
+                        resultItem.style.cursor = 'pointer';
+                        resultItem.innerHTML = `
+                            <strong style="font-family: var(--font-bn);">${player.originalName}</strong><br>
+                            <small>UID: ${player.uid} | লেভেল: ${player.level}</small>
+                        `;
+                        resultItem.onclick = () => {
+                            showPlayerDetails(player.id);
+                            toggleSearch(false);
+                        };
+                        resultsEl.appendChild(resultItem);
+                    });
+
+                } catch (error) {
+                    console.error("Search error:", error);
+                    resultsEl.innerHTML = '<p style="padding: 10px; color:red; font-family: var(--font-bn);">সার্চে সমস্যা</p>';
+                }
+            }, 300);
+        }
+
+        // ==============================
+        // INITIALIZATION - PUBLIC ACCESS ENABLED
+        // ==============================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load all public data without authentication
+            fetchBanners('home');
+            fetchBanners('topup');
+            fetchPlayers();
+            fetchPackages();
+            fetchTournamentListOnly(); // Tournaments visible to everyone
+            
+            // Setup auth state listener
+            if (auth) {
+                auth.onAuthStateChanged(async (user) => {
+                    currentUser = user;
+                    
+                    // Clean up previous listeners
+                    realtimeListeners.forEach(unsubscribe => unsubscribe());
+                    realtimeListeners = [];
+                    
+                    if (user) {
+                        console.log(`${APP_TYPE} app: User logged in:`, user.email);
+                        
+                        userRole = await checkUserRole(user.uid);
+                        
+                        const isValidAccess = await validateUserAccess(user);
+                        
+                        if (!isValidAccess) {
+                            await auth.signOut();
+                            return;
+                        }
+                        
+                        // Load user-specific data
+                        fetchTournamentRegistrations();
+                        fetchTopupOrders();
+                        
+                        // Update UI for logged in user
+                        document.querySelector('.nav-controls i.fa-user-circle').style.color = 'var(--primary-color)';
+                        
+                        // Hide auth overlay in topup section
+                        const overlay = document.getElementById('topup-auth-overlay');
+                        if (overlay) {
+                            overlay.style.display = 'none';
+                        }
+                    } else {
+                        console.log(`${APP_TYPE} app: User logged out`);
+                        userTournamentRegistrations = [];
+                        userRole = null;
+                        
+                        // Update UI for logged out user
+                        document.querySelector('.nav-controls i.fa-user-circle').style.color = 'var(--text-color)';
+                        
+                        // Show auth overlay in topup section if active
+                        if (document.getElementById('topup').classList.contains('active')) {
+                            const overlay = document.getElementById('topup-auth-overlay');
+                            if (overlay) {
+                                overlay.style.display = 'flex';
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
